@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diviya ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    font-size:clamp(22px,5vw,35px);
+}
+
+#loveText{
+    margin-top:20px;
+    font-size:clamp(18px,4vw,26px);
+    min-height:60px;
+    transition:0.5s;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#ff4b5c;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#proposalBox{
+    display:none;
+    margin-top:30px;
+}
+
+.yesBtn{
+    background:#00ff88;
+    color:black;
+    margin-right:15px;
+}
+
+.noBtn{
+    background:#ff4b5c;
+    color:white;
+    position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌍 Diviya ❤️</h1>
+<div id="loveText">Loading my love in every language...</div>
+<button onclick="showProposal()">Start My Love 💌</button>
+
+<div id="proposalBox">
+    <h2>Will You Be Mine Forever? 💍❤️</h2>
+    <button class="yesBtn" onclick="accepted()">Yes 💖</button>
+    <button class="noBtn" onclick="moveNo(this)">No 😜</button>
+</div>
+
+<script>
+const languages = [
+"I love you Diviya ❤️ (English)",
+"நான் உன்னை காதலிக்கிறேன் Diviya ❤️ (Tamil)",
+"मैं तुमसे प्यार करता हूँ Diviya ❤️ (Hindi)",
+"Je t'aime Diviya ❤️ (French)",
+"Te amo Diviya ❤️ (Spanish)",
+"Ich liebe dich Diviya ❤️ (German)",
+"Ti amo Diviya ❤️ (Italian)",
+"愛してる Diviya ❤️ (Japanese)",
+"사랑해 Diviya ❤️ (Korean)",
+"Eu te amo Diviya ❤️ (Portuguese)",
+"Я тебя люблю Diviya ❤️ (Russian)",
+"我爱你 Diviya ❤️ (Chinese)",
+"Seni seviyorum Diviya ❤️ (Turkish)",
+"Ik hou van jou Diviya ❤️ (Dutch)",
+"ฉันรักคุณ Diviya ❤️ (Thai)",
+"ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു Diviya ❤️ (Malayalam)",
+"నేను నిన్ను ప్రేమిస్తున్నాను Diviya ❤️ (Telugu)",
+"ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ Diviya ❤️ (Kannada)"
+];
+
+let index = 0;
+let interval;
+
+function showProposal(){
+    document.querySelector("button").style.display="none";
+    interval = setInterval(()=>{
+        document.getElementById("loveText").innerHTML = languages[index];
+        index++;
+        if(index >= languages.length){
+            clearInterval(interval);
+            setTimeout(()=>{
+                document.getElementById("loveText").innerHTML =
+                "No matter the language… My Heart Speaks Only Your Name Diviya ❤️";
+                document.getElementById("proposalBox").style.display="block";
+            },1000);
+        }
+    },1500);
+}
+
+function accepted(){
+    document.body.innerHTML =
+    "<h1>Yayyyy ❤️🎉</h1><h2>You Made Me The Happiest Person Diviya 💖</h2>";
+}
+
+function moveNo(btn){
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
